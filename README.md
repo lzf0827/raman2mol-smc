@@ -1,7 +1,8 @@
 # Decoupling Ranking and Abstention in Formula-Constrained Raman–IR Retrieval
 
 **Author:** Zhuofan Li (Independent Researcher, `lzf379518739@gmail.com`)  
-**Repository:** https://github.com/lzf0827/raman2mol-smc
+**Repository:** https://github.com/lzf0827/raman2mol-smc  
+**Zenodo Archive:** https://doi.org/10.5281/zenodo.24754479
 
 The release contains derived model scores, frozen candidate and formula-fold manifests, analysis code, and numerical reference results. The published tables report the SDBS-259 and VB-Mols panels.
 

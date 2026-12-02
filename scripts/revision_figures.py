@@ -9,7 +9,7 @@ import pickle
 import lmdb
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch, Rectangle, ConnectionPatch
+from matplotlib.patches import FancyBboxPatch, Rectangle
 from scipy.stats import ks_2samp
 
 from rsc_style import plt, BLUE, NAVY, TEAL, AMBER, RED, GRAY, GRID, INK, grid, panel, save, WIDTH_CM
@@ -34,96 +34,219 @@ def error_point(ax, y, metric, color, marker='o', offset=0):
                 ms=3.7,lw=1,capsize=2,zorder=4)
 
 
+def hero_architecture(fig, source, e1):
+    rows, z, truth, winners = running_example()
+    rival = winners[2]
+    query, key = rows[truth]['query_id'], rows[truth]['query_lmdb_key']
+    digest = d.sha(source)
+    assert digest == d.read('gate0/provenance_pubchem50.json')['test_lmdb_sha256']
+    with lmdb.open(str(source), subdir=False, readonly=True, lock=False, readahead=False) as db:
+        with db.begin() as txn:
+            spectra = pickle.loads(txn.get(key.encode('ascii')))
+
+    slate, ice, mint, sand = '#F5F7FA', '#EDF4F8', '#EEF7F5', '#FDF6EE'
+    edge, coral = '#C9D5E1', '#BC5149'
+    panel(fig, .029, .983, 'a', 'Decoupled score-representation architecture for frozen Raman–IR retrieval')
+    cards = fig.add_axes([0, 0, 1, 1], frameon=False, xticks=[], yticks=[])
+
+    def card(x, y, w, h, fill, border=edge, radius=.009, lw=.65):
+        cards.add_patch(FancyBboxPatch((x, y), w, h, transform=cards.transAxes,
+                                     boxstyle=f'round,pad=0,rounding_size={radius}',
+                                     facecolor=fill, edgecolor=border, linewidth=lw))
+
+    def label(x, y, text, size=6.5, color=INK, weight='normal', ha='left'):
+        fig.text(x, y, text, fontsize=size, color=color, weight=weight, ha=ha, va='center')
+
+    for i, (x, w, title, fill, strip) in enumerate((
+        (.029, .296, 'Measured spectra & formula pool', slate, '#E5EDF5'),
+        (.341, .296, 'Frozen binary log-odds', ice, '#DEEAF4'),
+        (.653, .318, 'Task-specific score use', mint, '#DCEEEB'),
+    ), 1):
+        card(x, .391, w, .549, fill)
+        card(x+.008, .876, w-.016, .052, strip, 'none', radius=.006)
+        label(x+.018, .902, f'{i:02d}', 7.9, TEAL, 'bold')
+        label(x+.050, .902, title, 5.95 if i == 1 else 6.55, NAVY, 'bold')
+
+    label(.049, .851, query, 7.0, NAVY, 'bold')
+    axes = []
+    for mode, color, y in (('raman', BLUE, .744), ('ir', TEAL, .639)):
+        ax = fig.add_axes([.050, y, .253, .071], sharex=axes[0] if axes else None)
+        axes.append(ax)
+        ax.set_facecolor('none')
+        trace = np.asarray(spectra[mode], dtype=float)
+        ax.plot(np.linspace(400, 4000, len(trace)), trace, color=color, lw=.66)
+        ax.set(xlim=(400, 4000), yticks=[], xticks=[400, 2000, 4000])
+        ax.spines['left'].set_visible(False)
+        ax.tick_params(axis='x', bottom=mode == 'ir', labelbottom=mode == 'ir',
+                       length=2, pad=2, labelsize=5.8)
+        label(.050, y+.079, 'Raman' if mode == 'raman' else 'IR', 6.1, color, 'bold')
+    axes[-1].set_xlabel(r'Wavenumber (cm$^{-1}$)', fontsize=6.1, labelpad=1.1)
+
+    ids = [rows[j]['candidate_id'] for j in (truth, rival)]
+    candidates = {r['structure_id']: r['candidate_kekule_smiles'] for r in d.read(d.PANEL)['candidates']}
+    for x, j, title, color, fill in (
+        (.043, truth, 'True isomer', TEAL, 'white'),
+        (.180, rival, 'Joint rival', coral, sand),
+    ):
+        card(x, .450, .131, .123, fill, color, radius=.005)
+        label(x+.0655, .554, title, 6.2, color, 'bold', 'center')
+        ax = fig.add_axes([x+.003, .478, .125, .066], xlim=(-8, 8), ylim=(-4, 4), aspect='equal')
+        ax.set_axis_off()
+        draw_structure(ax, candidates[rows[j]['candidate_id']], 0, 0)
+        label(x+.0655, .464, rows[j]['candidate_id'], 5.8, GRAY, ha='center')
+    card(.063, .403, .228, .031, '#E5EDF5', 'none', radius=.012)
+    label(.177, .419, rf'Formula pool  $K={len(rows)}$ isomers', 6.35, NAVY, 'bold', 'center')
+
+    scores = np.vstack([z, z.sum(axis=0)])[:, [truth, rival]]
+    label(.360, .850, f'■  {ids[0]}', 6.25, TEAL, 'bold')
+    label(.492, .850, f'■  {ids[1]}', 6.25, coral, 'bold')
+    ax = fig.add_axes([.437, .585, .184, .229], facecolor='none')
+    ax.axhspan(2.55, 3.45, color='#DDEFEA', zorder=0)
+    for i, channel in enumerate((r'Raman $z_R$', r'IR $z_I$', r'Joint $z_J$', 'Raw sum')):
+        label(.356, .585 + .229*(3.5-i)/4, channel, 6.1, NAVY,
+              'bold' if i == 3 else 'normal')
+    for j, color in enumerate((TEAL, coral)):
+        y = np.arange(4) + (-.15 if j == 0 else .15)
+        ax.barh(y, scores[:, j]+35, left=-35, height=.24, color=color, zorder=2)
+        for yy, score in zip(y, scores[:, j]):
+            ax.text(score+.7, yy, f'{score:.2f}'.replace('-', '−'), ha='left', va='center', fontsize=5.25, color=color)
+    ax.spines['left'].set_visible(False)
+    ax.set(xlim=(-35, 0), ylim=(3.5, -.5), yticks=[], xticks=[-35, -20, 0])
+    ax.tick_params(axis='x', labelsize=5.8, length=2, pad=2)
+    label(.489, .535, f'True isomer leads raw sum by {scores[-1, 0]-scores[-1, 1]:+.2f}',
+          6.25, TEAL, 'bold', 'center')
+
+    # Encode the three channel standard deviations before and after pool normalization.
+    channel_sd = z.std(axis=1)
+    for x, title, note, widths, fill in (
+        (.351, r'Raw scale $z$', r'Preserves $\max\,z$', channel_sd/channel_sd.max(), 'white'),
+        (.492, r'Pool z-score $T(z)$', 'Unit SD, zero mean', np.ones(3), mint),
+    ):
+        card(x, .405, .135, .108, fill, radius=.005)
+        label(x+.0675, .493, title, 6.35, NAVY, 'bold', 'center')
+        for i, (width, color) in enumerate(zip(widths, (BLUE, TEAL, NAVY))):
+            cards.add_patch(Rectangle((x+.025, .470-.013*i), .084*width, .007,
+                                      transform=cards.transAxes, facecolor=color, linewidth=0))
+        label(x+.0675, .423, note, 5.85, GRAY, ha='center')
+
+    counts = claims()
+    for y, title, method, result, fill in (
+        (.727, 'Ranking', r'$z_R+z_I+z_J$  or  $\sum_m T(z_m)$',
+         f'{counts["s-flips-tri"]} SDBS unanimous flips', 'white'),
+        (.574, 'Open-set abstention', r'NormRank + $(\max\,z,-H/\log K)$',
+         'Lower VB-Mols AURC', '#F6FBF9'),
+        (.421, 'Selective IR routing', f'Closed set {counts["s-ir-net"]} net SDBS hits',
+         'Online: branch-aware logistic', sand),
+    ):
+        card(.664, y, .296, .136, fill, radius=.006)
+        label(.775, y+.102, title, 7.25, NAVY, 'bold')
+        label(.775, y+.065, method, 5.45)
+        label(.775, y+.030, result, 5.65, GRAY)
+
+    order = np.sort(z.sum(axis=0))[-3:][::-1]
+    for i, (score, color) in enumerate(zip(order, (TEAL, '#9DB5C3', '#BBCDD6'))):
+        y = .820-.023*i
+        cards.add_patch(Rectangle((.703, y-.005), .056*(score+40)/(order[0]+40), .010,
+                                  transform=cards.transAxes, facecolor=color, linewidth=0))
+        label(.694, y, f'#{i+1}', 5.65, color if i == 0 else GRAY, ha='right')
+
+    cells = C1[VB][d.TRI]['deployments'][PI]['cells']
+    cell_names = ((RAW, REV), (MAX, NORM))
+    for i, names in enumerate(cell_names):
+        y = .634-.026*i
+        label(.698, y, ('Raw', 'Norm')[i], 5.05, GRAY, ha='right')
+        for j, name in enumerate(names):
+            cx = .720+.034*j
+            if i == 0:
+                label(cx, .659, ('Raw', 'Norm')[j], 5.05, GRAY, ha='center')
+            card(cx-.015, y-.010, .030, .020, ('#D4EDE7', '#F4DEDA')[j],
+                 TEAL if name == MAX else 'none', radius=.002, lw=.8)
+            aurc = value(cells[name]['curves'][GATE]['AURC'])
+            label(cx, y, f'{100*aurc:.1f}', 5.1, TEAL if j == 0 else coral,
+                  'bold' if name == MAX else 'normal', 'center')
+    label(.677, .687, 'AURC (%)', 5.25, GRAY)
+
+    branches = e1['policies'][ONLINE]['branch_diagnostics']
+    label(.676, .526, 'Missing pools', 5.15, GRAY)
+    for i, (branch, color) in enumerate((('Raman', TEAL), ('IR', coral))):
+        y = .495-.030*i
+        share = branches[branch]['Micro']['missing_pool_fraction']
+        label(.676, y, branch, 5.1, GRAY)
+        cards.add_patch(Rectangle((.716, y-.004), .054*share, .008,
+                                  transform=cards.transAxes, facecolor=color, linewidth=0))
+        label(.771, y, f'{share:.0%}', 4.75, color, ha='right')
+    return {'spectrum_sha256': digest, 'lmdb_key': key, 'query_id': query,
+            'winner_ids': [rows[i]['candidate_id'] for i in winners],
+            'comparison_ids': ids, 'raw_scores_R_I_J_sum': scores.tolist(),
+            'abstention_cells': cell_names,
+            'routing_missing_pool_shares': {b: fields['Micro']['missing_pool_fraction']
+                                            for b, fields in branches.items()}}
+
+
 def hero():
-    fig = figure(13.1)
-    rows,z,truth,winners = running_example()
-    digest = key = None
-    if os.environ.get('PAPER_SDBS_LMDB'):
-        panel(fig,.029,.985,'a','Score representations for three retrieval decisions')
-        source = Path(os.environ['PAPER_SDBS_LMDB'])
-        digest = d.sha(source)
-        assert digest == d.read('gate0/provenance_pubchem50.json')['test_lmdb_sha256']
-        key = rows[truth]['query_lmdb_key']
-        with lmdb.open(str(source),subdir=False,readonly=True,lock=False,readahead=False) as db:
-            with db.begin() as txn:
-                spectra = pickle.loads(txn.get(key.encode('ascii')))
-        candidates = {r['structure_id']:r['candidate_kekule_smiles'] for r in d.read(d.PANEL)['candidates']}
-        fig.text(.04,.929,'SDBS045  |  Measured spectra and same-formula isomers',weight='bold',fontsize=7.4)
-        for index,(mode,color) in enumerate((('raman',BLUE),('ir',TEAL))):
-            ax = fig.add_axes([.055,.819-.084*index,.39,.060])
-            trace = np.asarray(spectra[mode],dtype=float)
-            ax.plot(np.linspace(400,4000,len(trace)),trace,color=color,lw=.68)
-            ax.set(xlim=(400,4000),yticks=[],xticks=[400,2000,4000])
-            ax.tick_params(axis='x',labelbottom=bool(index),length=2,pad=2)
-            ax.spines['left'].set_visible(False)
-            ax.text(0,1.02 if index else 1.06,mode.upper() if index else 'Raman',transform=ax.transAxes,color=color,
-                    va='bottom',weight='bold',fontsize=6.7)
-            if index: ax.set_xlabel(r'Wavenumber (cm$^{-1}$)',fontsize=7,labelpad=1)
-        for idx,(j,name) in enumerate(((truth,'True connectivity'),(winners[2],'Joint winner'))):
-            ax = fig.add_axes([.54+.229*idx,.739,.19,.148])
-            ax.set(xlim=(-8,8),ylim=(-5,5),aspect='equal'); ax.axis('off')
-            draw_structure(ax,candidates[rows[j]['candidate_id']],0,.4)
-            fig.text(.635+.229*idx,.717,name,ha='center',fontsize=6.9)
-        ax = fig.add_axes([0,.34,1,.36]); ax.set(xlim=(0,1),ylim=(0,1)); ax.axis('off')
-        ax.add_patch(FancyBboxPatch((.23,.768),.54,.165,boxstyle='round,pad=.012,rounding_size=.02',
-                                    fc='#E9F0F8',ec='none'))
-        ax.text(.5,.85,r'Frozen binary scorer     $z_R,\ z_I,\ z_J$',ha='center',va='center',
-                weight='bold',fontsize=8.3,color=NAVY)
-        labels = [
-            ('Closed-set ranking','TriLogitSum and NormRank','Audit unanimous hits\nand closed-set Top-1',NAVY),
-            ('Open-set abstention','NormRank + RawWinnerConf','Raw winner + negative entropy\nRecover mixed risk ordering',TEAL),
-            ('Selective IR acquisition','Raman entropy routes IR','Retrospective net-hit gain\nOnline mixed-replay penalty',AMBER),
-        ]
-        for i,(title,subtitle,detail,color) in enumerate(labels):
-            left = .035+.318*i
-            center = left+.145
-            ax.plot([.5,.5,center,center],[.767,.68,.68,.582],ls=(0,(3,2)),lw=.75,color=GRAY)
-            ax.add_patch(FancyBboxPatch((left,.136),.29,.43,boxstyle='round,pad=.008,rounding_size=.018',
-                                        fc='#F6F8FB',ec=GRID,lw=.65))
-            ax.text(center,.485,title,ha='center',va='center',color=color,weight='bold',fontsize=7.1)
-            ax.text(center,.373,subtitle,ha='center',va='center',fontsize=6.5,weight='medium')
-            ax.text(center,.238,detail,ha='center',va='center',fontsize=6.4,linespacing=1.32)
-        for start in ((.462,.742),(.752,.704)):
-            fig.add_artist(ConnectionPatch(start,(.50,.68),'figure fraction','figure fraction',
-                           arrowstyle='-|>',lw=.7,color=GRAY,mutation_scale=7))
+    lmdb_path = os.environ.get('PAPER_SDBS_LMDB')
+    source = Path(lmdb_path) if lmdb_path else None
+    fig = figure(13.4 if source else 5.65)
+    e1 = fixed_route(VB, 'E2E-TriLogitSum')
+    if source:
+        audit = hero_architecture(fig, source, e1)
     else:
-        fig.set_size_inches(WIDTH_CM/2.54,5.65/2.54)
-    def crop(y):
-        return y if digest else y / .375
-    panel(fig,.029,crop(.354),'b','SDBS held-out decision plane')
-    panel(fig,.535,crop(.354),'c','VB-Mols AURC contrasts')
+        rows, _, truth, winners = running_example()
+        audit = {'spectrum_sha256': None, 'lmdb_key': None, 'query_id': rows[truth]['query_id'],
+                 'winner_ids': [rows[i]['candidate_id'] for i in winners]}
+
+    def bottom(y):
+        return y if source else y*13.4/5.65
+
+    panel(fig, .029, bottom(.357), 'b', 'SDBS held-out decision plane')
+    panel(fig, .515, bottom(.357), 'c', 'VB-Mols AURC contrasts')
     groups = defaultdict(list)
-    with (d.ROOT/d.SCORES).open(encoding='utf-8-sig',newline='') as file:
+    with (d.ROOT/d.SCORES).open(encoding='utf-8-sig', newline='') as file:
         for row in csv.DictReader(file):
             groups[row['query_id']].append(row)
-    present,removed,correct,cut,fold_audit = decision_plane(groups)
-    ax = fig.add_axes([.113,crop(.102),.348,crop(.176)])
-    ax.add_patch(Rectangle(cut,*(1-cut),fc='#EBF6F3',ec='none',zorder=0))
-    ax.axvline(cut[0],color=GRAY,ls=':',lw=.8); ax.axhline(cut[1],color=GRAY,ls=':',lw=.8)
-    for xy,m,c,label in [(present[correct],'o',TEAL,'Intact hit'),
-                          (present[~correct],'x',AMBER,'Intact error'),
-                          (removed,'+',RED,'Truth removed')]:
-        ax.scatter(*xy.T,s=9,marker=m,c=c,lw=.65,alpha=.73,label=label)
-    ax.set(xlim=(-.025,1.025),ylim=(-.035,1.035),xticks=[0,.5,1],yticks=[0,.5,1],
-           xlabel='Entropy confidence percentile',ylabel='Raw top logit percentile')
-    fig.text(.113,crop(.300),f'Fold {fold_audit["fold"]}   |   {fold_audit["synthetic_missing_fraction"]:.0%} missing-pool mass',fontsize=7)
-    ax.legend(loc='upper left',bbox_to_anchor=(-.095,-.36),ncol=3,fontsize=6.1,handlelength=.7,
-              handletextpad=.2,columnspacing=.55,borderaxespad=0)
-    ax = fig.add_axes([.65,crop(.102),.305,crop(.176)])
-    effect = [dec_delta(VB,WIN),replay_delta(VB,'E2E-TriLogitSum')]
-    for j,(metric,color) in enumerate(zip(effect,(TEAL,RED))):
+    present, removed, correct, cut, fold_audit = decision_plane(groups)
+    ax = fig.add_axes([.111, bottom(.102), .343, bottom(.182)])
+    ax.add_patch(Rectangle(cut, *(1-cut), fc='#E2F2ED', ec='none', zorder=0))
+    ax.axvline(cut[0], color=GRAY, ls=':', lw=.7)
+    ax.axhline(cut[1], color=GRAY, ls=':', lw=.7)
+    for xy, marker, color, label in (
+        (present[correct], 'o', TEAL, 'Intact hit'),
+        (present[~correct], 'x', AMBER, 'Intact error'),
+        (removed, '+', RED, 'Truth removed'),
+    ):
+        ax.scatter(*xy.T, s=9, marker=marker, c=color, lw=.65, alpha=.73, label=label)
+    ax.set(xlim=(-.025, 1.025), ylim=(-.035, 1.035), xticks=[0, .5, 1], yticks=[0, .5, 1],
+           xlabel='Entropy confidence percentile', ylabel='Raw top logit percentile')
+    ax.xaxis.label.set_size(6.75)
+    ax.yaxis.label.set_size(6.75)
+    ax.tick_params(labelsize=6.15, length=2, pad=2.5)
+    fig.text(.111, bottom(.300),
+             f'Fold {fold_audit["fold"]}  |  {fold_audit["synthetic_missing_fraction"]:.0%} missing-pool mass',
+             fontsize=6.7)
+    ax.legend(loc='upper center', bbox_to_anchor=(.5, -.36), ncol=3, fontsize=6.1,
+              handlelength=.8, handletextpad=.3, columnspacing=.8, borderaxespad=0)
+
+    ax = fig.add_axes([.678, bottom(.102), .284, bottom(.182)])
+    effect = [dec_delta(VB, MAX), replay_delta(VB, 'E2E-TriLogitSum'),
+              e1['paired_delta_aurc']['Logistic Online minus Branch-ECDF Online']]
+    for j, (metric, color) in enumerate(zip(effect, (TEAL, RED, NAVY))):
         v = 100*value(metric)
-        ax.barh(j,v,height=.38,color=color,alpha=.8)
-        error_point(ax,j,metric,INK)
-        ax.text(v+(.38 if v>0 else -.38),j+.28,f'{v:+.2f}',ha='left' if v>0 else 'right',va='center',fontsize=6.9)
-    ax.axvline(0,color=GRAY,lw=.7)
-    ax.set(yticks=[0,1],yticklabels=['Decoupled\nvs. normalized','Online E2E\nvs. random'],ylim=(1.55,-.50),
-           xlabel='Micro AURC change (pp)',xlim=(-8.95,5.65),xticks=[-8,-4,0,4])
-    fig.text(.649,crop(.300),'35% missing-pool mass',fontsize=7)
-    grid(ax,'x')
-    return fig,{'spectrum_sha256':digest,'lmdb_key':key,'query_id':rows[truth]['query_id'],
-                'winner_ids':[rows[i]['candidate_id'] for i in winners],'fold':fold_audit,
-                'effects':effect}
+        lo, hi = np.array(metric['Micro']['ci95'])*100
+        ax.barh(j, v, height=.42, color=color, alpha=.80, zorder=2)
+        error_point(ax, j, metric, INK)
+        ax.text((hi+.34) if v > 0 else (lo-.34), j, f'{v:+.2f}'.replace('-', '−'), va='center',
+                ha='left' if v > 0 else 'right', fontsize=6.5, color=color, weight='bold')
+    ax.axvline(0, color=GRAY, lw=.7)
+    ax.spines['left'].set_visible(False)
+    ax.set(yticks=range(3), yticklabels=['Decoupled vs. norm.', 'Online ECDF vs. rand.',
+                                        'Online logistic vs. ECDF'],
+           ylim=(2.55, -.55), xlabel='Micro AURC change (pp)', xlim=(-11, 8.2), xticks=[-8, -4, 0, 4])
+    ax.xaxis.label.set_size(6.75)
+    ax.tick_params(axis='x', labelsize=6.15, length=2, pad=2.5)
+    ax.tick_params(axis='y', labelsize=6.1, length=0, pad=4)
+    fig.text(.678, bottom(.300), f'{float(PI):.0%} missing-pool mass  |  95% CIs', fontsize=6.7)
+    grid(ax, 'x')
+    return fig, {**audit, 'fold': fold_audit, 'effects': effect}
 
 
 def fusion():
@@ -421,7 +544,7 @@ def main():
     for name,builder in BUILDERS.items():
         fig, record = builder()
         print(name,flush=True)
-        save(fig,OUT,name)
+        save(fig, OUT, name, author='Zhuofan Li' if builder is hero else '')
         audit[name] = record
     d.write_json(OUT/'figure_data_audit.json',audit)
 

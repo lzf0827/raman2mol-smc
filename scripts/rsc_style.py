@@ -31,11 +31,11 @@ def grid(ax, axis='y'):
     ax.set_axisbelow(True)
     ax.grid(axis=axis, color=GRID, linewidth=.5)
 
-def save(fig, output, name):
+def save(fig, output, name, *, author=''):
     fig.canvas.draw()
     for suffix in ('pdf', 'png'):
         path = Path(output) / f'{name}.{suffix}'
-        meta = {'Author': '', 'Creator': 'Matplotlib'} if suffix == 'pdf' else {'Software': 'Matplotlib'}
+        meta = {'Author': author, 'Creator': 'Matplotlib'} if suffix == 'pdf' else {'Software': 'Matplotlib'}
         fig.savefig(path, metadata=meta)
     plt.close(fig)
 
