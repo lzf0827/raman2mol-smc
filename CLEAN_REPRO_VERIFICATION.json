@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-02T14:38:26.403518+00:00",
+  "command": "python -I -B scripts/reproduce.py",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "numba": "0.62.1"
+  },
+  "table_2b": {
+    "SDBS-259": {
+      "RawRank_RawConf": {
+        "estimate": 0.26138209460911394,
+        "difference": 0.0
+      },
+      "NormRank_NormConf": {
+        "estimate": 0.2725064820803291,
+        "difference": 0.0
+      },
+      "NormRank_RawWinnerConf": {
+        "estimate": 0.25980567573135205,
+        "difference": 0.0
+      },
+      "NormRank_RawMaxConf": {
+        "estimate": 0.261009685316844,
+        "difference": 0.0
+      },
+      "NormRank_NormRel_RawWinnerAbs": {
+        "estimate": 0.25320377078312406,
+        "difference": 0.0
+      },
+      "RawRank_NormConf": {
+        "estimate": 0.27506914348073846,
+        "difference": 0.0
+      }
+    },
+    "VB-Mols": {
+      "RawRank_RawConf": {
+        "estimate": 0.1551693956985738,
+        "difference": 0.0
+      },
+      "NormRank_NormConf": {
+        "estimate": 0.21781325264489074,
+        "difference": 0.0
+      },
+      "NormRank_RawWinnerConf": {
+        "estimate": 0.15491764860512744,
+        "difference": 0.0
+      },
+      "NormRank_RawMaxConf": {
+        "estimate": 0.15492002638922547,
+        "difference": 0.0
+      },
+      "NormRank_NormRel_RawWinnerAbs": {
+        "estimate": 0.15904006840848775,
+        "difference": 0.0
+      },
+      "RawRank_NormConf": {
+        "estimate": 0.21799055919713003,
+        "difference": 0.0
+      }
+    }
+  },
+  "table_2b_cells_checked": 12,
+  "ablation_numeric_fields_checked": {
+    "E1": 5184,
+    "E2": 420
+  },
+  "maximum_absolute_difference": {
+    "Table 2B": 0.0,
+    "E1": 0.0,
+    "E2": 0.0
+  },
+  "reference_sha256": {
+    "b1_phase2d/metrics_phase2d.json": "4ad39ca2b1c89ef830e94881e6ed723e69ae26cbfc546217f343a4f5d0bbdfe8",
+    "b1_phase2e/metrics_phase2e.json": "3689b87a79c60cb0dedcb4ab7a67060be6663007374bc75c27fc4e99669e7b16"
+  },
+  "figure_files": [
+    "fig1_hero.pdf",
+    "fig2_fusion_mechanism.pdf",
+    "fig3_decoupling_dualaxis.pdf",
+    "fig4_selective_ir_pareto.pdf",
+    "fig5_external_stress.pdf"
+  ],
+  "isolated_copy_verified": true,
+  "clean_run_used_optional_sdbs_lmdb": false,
+  "data_manifest_entries_verified": 25,
+  "workspace_reference_sha256": {
+    "metrics_phase2d.json": "c3abb7c4c2d4bc1473e49f89c8f0d50f1a8656198e18f1ebd90e691bfe17a4e7",
+    "metrics_phase2e.json": "3c7d9ce08bd004f11effdc575676251db055a0637f3dbe1ab597346ced0934d5"
+  },
+  "tables_match_manuscript_source": 2,
+  "figure_data_match_manuscript_source": 5,
+  "private_absolute_path_matches": 0,
+  "redistributed_checkpoints_lmdbs_and_eth_archives": 0,
+  "protected_files": 1060,
+  "protected_files_changed": 0,
+  "track2_local_source_validation": {
+    "main_panel_pairs": {
+      "SDBS-259": 12011,
+      "VB-Mols": 60439
+    },
+    "external_query_arrays_compared": 2811,
+    "maximum_absolute_array_difference": 0.0,
+    "matching_smoke": {
+      "SDBS_MMM_CPU_pairs": 2,
+      "passes": [
+        "raman",
+        "ir",
+        "joint"
+      ]
+    },
+    "optional_fig1a_lmdb_key": "128"
+  },
+  "isolated_full_fig1_with_sdbs_lmdb": {
+    "status": "PASS",
+    "used_optional_sdbs_lmdb": true,
+    "lmdb_key": "128",
+    "spectrum_sha256": "c85f4504da41f892dc50787b4e4fae4e25d330214161367217266becde45e811",
+    "query_id": "SDBS045",
+    "winner_ids": [
+      "SDBS045",
+      "SDBS045",
+      "SDBS044",
+      "SDBS045",
+      "SDBS045"
+    ],
+    "pdf_bytes": 46912,
+    "png_bytes": 664425,
+    "pdf_sha256": "368d2178aa962001803c69d71195685e7b425f315b7675409488adb7b3548d86"
+  }
+}

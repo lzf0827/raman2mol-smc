@@ -1,0 +1,253 @@
+{
+  "vib2mol_code": "https://github.com/X1nyuLu/vib2mol.git",
+  "commit": "732806b99abf4aedac07cf56ac34fd670948e338",
+  "vib2mol_weights_revision": "5c0a1aa60009ac9921e80da3e0019c8ec64abd58",
+  "checkpoints": {
+    "sdbs": {
+      "mmm": {
+        "official_flags": {
+          "--model": "vib2mol_mmm",
+          "--spectral-types": "ir-raman",
+          "--rerank": true,
+          "--topk": 5,
+          "--batch-size": 128,
+          "--ds": "sdbs",
+          "--test-model-path": "checkpoints/sdbs/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-17-07-33-e24e06/epoch999.pth",
+          "--rank-model-path": "checkpoints/sdbs/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-17-07-33-e24e06/epoch999.pth"
+        },
+        "file": "sdbs/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-17-07-33-e24e06/epoch999.pth",
+        "sha256": "ab28e1e7a8a9d7695b7e38cacd74d76d2928d2a001f40113e7bf869fb0227aad",
+        "url": "https://huggingface.co/xinyulu/vib2mol/resolve/5c0a1aa60009ac9921e80da3e0019c8ec64abd58/sdbs/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-17-07-33-e24e06/epoch999.pth"
+      },
+      "indep_raman": {
+        "official_flags": {
+          "--model": "vib2mol",
+          "--rerank": true,
+          "--topk": 5,
+          "--batch-size": 128,
+          "--ds": "sdbs",
+          "--spectral-types": "raman",
+          "--test-model-path": "checkpoints/sdbs/raman-kekule_smiles/vib2mol/2025-07-16-15-33-d68938/epoch999.pth",
+          "--rank-model-path": "checkpoints/sdbs/raman-kekule_smiles/vib2mol/2025-07-16-15-33-d68938/epoch999.pth"
+        },
+        "file": "sdbs/raman-kekule_smiles/vib2mol/2025-07-16-15-33-d68938/epoch999.pth",
+        "sha256": "ec43a598c40ab68463b38a559a9ceefc73c59e8f0433f27c3bd5c4f069d33ca7",
+        "url": "https://huggingface.co/xinyulu/vib2mol/resolve/5c0a1aa60009ac9921e80da3e0019c8ec64abd58/sdbs/raman-kekule_smiles/vib2mol/2025-07-16-15-33-d68938/epoch999.pth"
+      },
+      "indep_ir": {
+        "official_flags": {
+          "--model": "vib2mol",
+          "--rerank": true,
+          "--topk": 5,
+          "--batch-size": 128,
+          "--ds": "sdbs",
+          "--spectral-types": "ir",
+          "--test-model-path": "checkpoints/sdbs/ir-kekule_smiles/vib2mol/2025-07-16-15-32-ea6ef7/epoch999.pth",
+          "--rank-model-path": "checkpoints/sdbs/ir-kekule_smiles/vib2mol/2025-07-16-15-32-ea6ef7/epoch999.pth"
+        },
+        "file": "sdbs/ir-kekule_smiles/vib2mol/2025-07-16-15-32-ea6ef7/epoch999.pth",
+        "sha256": "3bcc936e3f813a96e815920bba6e38e0536941cb2c7374316fb9cd2b30a9cbeb",
+        "url": "https://huggingface.co/xinyulu/vib2mol/resolve/5c0a1aa60009ac9921e80da3e0019c8ec64abd58/sdbs/ir-kekule_smiles/vib2mol/2025-07-16-15-32-ea6ef7/epoch999.pth"
+      }
+    },
+    "mols": {
+      "indep_raman": {
+        "official_flags": {
+          "--model": "vib2mol",
+          "--rerank": true,
+          "--topk": 5,
+          "--batch-size": 128,
+          "--ds": "mols",
+          "--spectral-types": "raman",
+          "--test-model-path": "checkpoints/mols/raman-kekule_smiles/vib2mol/2025-07-08-02-56-69bd7e/epoch999.pth",
+          "--rank-model-path": "checkpoints/mols/raman-kekule_smiles/vib2mol/2025-07-08-02-56-69bd7e/epoch999.pth",
+          "--use-formula": true
+        },
+        "file": "mols/raman-kekule_smiles/vib2mol/2025-07-08-02-56-69bd7e/epoch999.pth",
+        "sha256": "75c6b17399f105dd9a7ab99c1d3f49f37d0b507ea54565dbdb1cb782d3516eee",
+        "url": "https://huggingface.co/xinyulu/vib2mol/resolve/5c0a1aa60009ac9921e80da3e0019c8ec64abd58/mols/raman-kekule_smiles/vib2mol/2025-07-08-02-56-69bd7e/epoch999.pth"
+      },
+      "indep_ir": {
+        "official_flags": {
+          "--model": "vib2mol",
+          "--rerank": true,
+          "--topk": 5,
+          "--batch-size": 128,
+          "--ds": "mols",
+          "--spectral-types": "ir",
+          "--test-model-path": "checkpoints/mols/ir-kekule_smiles/vib2mol/2025-07-08-02-55-6ac6f2/epoch999.pth",
+          "--rank-model-path": "checkpoints/mols/ir-kekule_smiles/vib2mol/2025-07-08-02-55-6ac6f2/epoch999.pth"
+        },
+        "file": "mols/ir-kekule_smiles/vib2mol/2025-07-08-02-55-6ac6f2/epoch999.pth",
+        "sha256": "d97e0c6cb1f43a0e7ab3954921f680af2b36eb7aa30211a6c6f6018625aa6113",
+        "url": "https://huggingface.co/xinyulu/vib2mol/resolve/5c0a1aa60009ac9921e80da3e0019c8ec64abd58/mols/ir-kekule_smiles/vib2mol/2025-07-08-02-55-6ac6f2/epoch999.pth"
+      },
+      "mmm": {
+        "official_flags": {
+          "--model": "vib2mol_mmm",
+          "--spectral-types": "ir-raman",
+          "--rerank": true,
+          "--topk": 5,
+          "--batch-size": 128,
+          "--ds": "mols",
+          "--test-model-path": "checkpoints/mols/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-16-10-57-6c9c5d/epoch999.pth",
+          "--rank-model-path": "checkpoints/mols/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-16-10-57-6c9c5d/epoch999.pth"
+        },
+        "file": "mols/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-16-10-57-6c9c5d/epoch999.pth",
+        "sha256": "f4251003f9c5c70846908365a9db604e104fec0e3e8bde446e2ccfb08e352907",
+        "url": "https://huggingface.co/xinyulu/vib2mol/resolve/5c0a1aa60009ac9921e80da3e0019c8ec64abd58/mols/ir-raman-kekule_smiles/vib2mol_mmm/2025-12-16-10-57-6c9c5d/epoch999.pth"
+      }
+    }
+  },
+  "vibench_revision": "c916bf1d184c1642b33c07cc4281f57afcabb4fa",
+  "vibench_files": {
+    "sdbs": {
+      "train": {
+        "records": 2393,
+        "matched_records": 25,
+        "sha256": "9e10c5d7d02756050701fae8c1b0c573e2bc2bf08131f2d64c980c46aa8b8769"
+      },
+      "eval": {
+        "records": 140,
+        "matched_records": 3,
+        "sha256": "91c7aa2b4e1c2bf4823e56eb5864d7ac91db2a754cb5a9899491c53a95eb1414"
+      },
+      "test": {
+        "records": 282,
+        "matched_records": 0,
+        "sha256": "c85f4504da41f892dc50787b4e4fae4e25d330214161367217266becde45e811"
+      }
+    },
+    "nist": {
+      "train": {
+        "records": 10327,
+        "matched_records": 53,
+        "sha256": "3c4a46f5d547946ffb85cae43d9dba0c698a1a5f71bd8b73d77f3860aa33cc3e"
+      },
+      "eval": {
+        "records": 602,
+        "matched_records": 5,
+        "sha256": "dbc7c94d505ea74e1721ea9b651d5c6d91c27cd290ca5dd14b4dd4ab8186d2ca"
+      },
+      "test": {
+        "records": 1215,
+        "matched_records": 6,
+        "sha256": "3c903eb5a15bfeab0ee01f44786e68a0a55d5289cb95c24c9238005965828457"
+      }
+    },
+    "mols": {
+      "train": {
+        "records": 131492,
+        "matched_records": 31,
+        "sha256": "69f7b178f4008b8d0f8188ee7884cfda62ee072f32cdec50245b7195d822a118"
+      },
+      "eval": {
+        "records": 18786,
+        "matched_records": 3,
+        "sha256": "fe258b20e75f3db0c34eed94f4a6a1cca7c365cc2ff1044592239a6b198345e4"
+      },
+      "test": {
+        "records": 37570,
+        "matched_records": 14,
+        "sha256": "226fcf81262076a404274a39d20f91aa900726f7de4a514f0dd177b90e8a1ced"
+      }
+    }
+  },
+  "external_sources": {
+    "assets/api/API_Product_Information.xlsx.receipt.json": {
+      "url": "https://ndownloader.figshare.com/files/50881992",
+      "sha256": "a1c508432fe1ca2abf3943d7c61a60bf830b22f39a5eb86bfc171baf48adb236",
+      "bytes": 15622
+    },
+    "assets/api/code.zip.receipt.json": {
+      "url": "https://ndownloader.figshare.com/files/52737962",
+      "sha256": "72eaf5fa8654f263a0b35848c1f3602723a3696307229157d1bc7c56d623ba6e",
+      "bytes": 1257769
+    },
+    "assets/api/raman_spectra_api_compounds.csv.receipt.json": {
+      "url": "https://ndownloader.figshare.com/files/50881917",
+      "sha256": "5a540047cf7eaac5692f172d058b6ea1daeab89d50a16df55641688d4fafd705",
+      "bytes": 193164182
+    },
+    "assets/eth14/pub_data.tgz.receipt.json": {
+      "url": "https://www.research-collection.ethz.ch/bitstreams/4a8a077b-91fd-4bb5-b5b1-e1bc25a9f352/download",
+      "sha256": "eed9c49bf9e805deb757cb7f873c5ef9e732a51cd499ed502cf6b0add8d554b7",
+      "bytes": 789292628
+    },
+    "assets/eth14/README.receipt.json": {
+      "url": "https://www.research-collection.ethz.ch/bitstreams/fd5049e4-1857-40bc-ae4b-d4eb01007e9d/download",
+      "sha256": "0f8dd6cd70d8c44fd41b574597afd0a9355f41cec706b4d0ab2f4ea3f3e51364",
+      "bytes": 615
+    },
+    "assets/eth14/cas/ETH-01-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/170833/JSON?heading=CAS",
+      "sha256": "4bf58ce9a3c6f9630679bdc401c5f7910264e8fe7256ccaec80ab15969cde184",
+      "bytes": 23467
+    },
+    "assets/eth14/cas/ETH-02-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/16666/JSON?heading=CAS",
+      "sha256": "e7a55bd871cb9bd64c98cd31d2c259699e96da17fda312b093fb959a186ca81b",
+      "bytes": 34181
+    },
+    "assets/eth14/cas/ETH-03-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/439263/JSON?heading=CAS",
+      "sha256": "d3a148707badb4719617b708461fd78001f9110916364906baefe105f34d6685",
+      "bytes": 30117
+    },
+    "assets/eth14/cas/ETH-04-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/9898975/JSON?heading=CAS",
+      "sha256": "38c8bc400a05e673445375e7b6fa2201b42ea436090bacd08bb39deb6c43457b",
+      "bytes": 5825
+    },
+    "assets/eth14/cas/ETH-05-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/2725001/JSON?heading=CAS",
+      "sha256": "16d42ec751dbebe21a4c4fe0bd65e89358301eceb1df5728778b8fab8fad21d8",
+      "bytes": 4874
+    },
+    "assets/eth14/cas/ETH-06-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/11744832/JSON?heading=CAS",
+      "sha256": "2de6a3256f99b4b045328ad71399d59b7ae28f214a20dab2170467dcad230f5c",
+      "bytes": 3768
+    },
+    "assets/eth14/cas/ETH-07-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/11908838/JSON?heading=CAS",
+      "sha256": "dba7a3e145eee7033aedda3f0cd809465a6d3f0e1d03f8054058f9fdcb1840ba",
+      "bytes": 5164
+    },
+    "assets/eth14/cas/ETH-08-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/2725045/JSON?heading=CAS",
+      "sha256": "9e373816e624b37bda7380c526362ae4d7c9ab520d4daf97719d363ceca721c7",
+      "bytes": 11035
+    },
+    "assets/eth14/cas/ETH-09-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6931154/JSON?heading=CAS",
+      "sha256": "52bf8757f6cad8c30a28577f5e13d47a0bf7e16f37aeace95b40f3fbcce62f3c",
+      "bytes": 7904
+    },
+    "assets/eth14/cas/ETH-10-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/9813033/JSON?heading=CAS",
+      "sha256": "47c7a54ad3c4c46161848d1b93efd8df2afac8bc3f818f96a021db14a880b961",
+      "bytes": 2014
+    },
+    "assets/eth14/cas/ETH-11-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/2734218/JSON?heading=CAS",
+      "sha256": "e6f0b0d7f58184372c2909e14fbd46f43b530de9c0e7afcce8753e49aae56b6f",
+      "bytes": 14270
+    },
+    "assets/eth14/cas/ETH-13-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/10219606/JSON?heading=CAS",
+      "sha256": "51fa1619eafdd307bf523638720d133f4803a61ee25363f22c325fede98e4c3f",
+      "bytes": 7555
+    },
+    "assets/eth14/cas/ETH-14-pubchem-cas.json.receipt.json": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/275196/JSON?heading=CAS",
+      "sha256": "3fb291c4d06f453c40a21d7855149fd1226af938cccca8287a1b39edb3da8657",
+      "bytes": 19966
+    }
+  },
+  "licenses": {
+    "ETH-14": "ETH Research Collection CC BY-NC-SA 4.0",
+    "API Raman": "Figshare v1 CC BY 4.0",
+    "ViBench": "publisher release Apache 2.0"
+  }
+}
